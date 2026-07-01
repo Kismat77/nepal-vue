@@ -1,3 +1,5 @@
+import logoSrc from '../assets/logo-light.svg'
+
 const footerLinks = [
   {
     title: 'Destinations',
@@ -31,9 +33,7 @@ export default function SiteFooter() {
       <div className="max-w-[1280px] mx-auto">
         <div className="flex justify-between items-end pb-6 border-b border-white/10">
           <div>
-            <div className="text-white font-bold text-2xl">
-              Nepal<span className="text-yellow">Vue</span>
-            </div>
+            <img src={logoSrc} alt="NepalVue" className="h-8 w-auto" />
             <p className="text-gray-200 text-[14px] max-w-[320px] mt-4">
               Your guide to where to go and what to do in Nepal — curated by people who live here.
             </p>

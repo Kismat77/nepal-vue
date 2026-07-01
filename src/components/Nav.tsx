@@ -1,3 +1,5 @@
+import logoSrc from '../assets/logo-dark.svg'
+
 const navLinks = [
   { label: 'Destinations', hasDropdown: true },
   { label: 'Trips & Tours', hasDropdown: true },
@@ -10,9 +12,7 @@ const navLinks = [
 export default function Nav() {
   return (
     <nav className="bg-white border-b border-gray-200 h-[65px] flex items-center justify-between px-20">
-      <div className="text-gray-900 font-bold text-xl">
-        Nepal<span className="text-teal">Vue</span>
-      </div>
+      <img src={logoSrc} alt="NepalVue" className="h-8 w-auto" />
       <div className="flex items-center gap-1">
         {navLinks.map((link) => (
           <a

@@ -10,8 +10,8 @@ export default function WhereByMonthSection() {
       <div className="max-w-[1280px] mx-auto w-full">
         <div className="flex items-end justify-between mb-6">
           <div className="flex flex-col gap-4">
-            <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Where to go, month by month</h2>
-            <p className="text-gray-600 text-[16px]">Select a month to see which destinations are at their best</p>
+            <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Where to go, by month</h2>
+            <p className="text-gray-600 text-[16px]">Select a month to see which destinations are at their peak.</p>
           </div>
         </div>
 

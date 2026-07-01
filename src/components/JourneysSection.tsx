@@ -1,51 +1,77 @@
 import { useState } from 'react'
+import imgFamily from '../assets/images/journey-family.webp'
+import imgCouples from '../assets/images/journey-couples.webp'
+import imgGroups from '../assets/images/journey-groups.webp'
+import imgHoneymoon from '../assets/images/journey-honeymoon.webp'
+import imgSolo from '../assets/images/journey-solo.webp'
 
-const tabs = ['Featured', 'Popular']
+const tabs = ['By Traveller', 'Most Popular']
+
+const journeys = [
+  { label: 'Family',    image: imgFamily },
+  { label: 'Couples',   image: imgCouples },
+  { label: 'Groups',    image: imgGroups },
+  { label: 'Honeymoon', image: imgHoneymoon },
+  { label: 'Solo',      image: imgSolo },
+]
 
 export default function JourneysSection() {
-  const [activeTab, setActiveTab] = useState('Featured')
+  const [activeTab, setActiveTab] = useState('By Traveller')
 
   return (
-    <section className="py-16 px-20">
-      <div className="max-w-[1280px] mx-auto w-full">
-        <div className="flex items-end justify-between mb-6">
-          <div className="flex flex-col gap-4">
-            <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">
-              Explore Nepal — where to go, and what to do
-            </h2>
-          </div>
-          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-700">Explore All →</a>
-        </div>
+    <section className="bg-gray-900 py-16 px-20">
+      <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
 
-        <div className="flex items-center gap-6 mb-6">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              className={`pb-1 text-[14px] border-b-[3px] ${
-                activeTab === tab
-                  ? 'text-gray-900 border-yellow'
-                  : 'text-gray-500 border-transparent'
-              }`}
-              onClick={() => setActiveTab(tab)}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+        {/* Title */}
+        <h2 className="text-[40px] font-bold leading-[1.2] text-white">Start your journey</h2>
 
-        <div className="relative">
-          <div className="flex gap-4 overflow-hidden">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="w-[237px] h-[220px] rounded-lg bg-gray-200 shrink-0" />
+        {/* Tabs row + Explore All */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-6">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                className="flex flex-col gap-1 items-start"
+                onClick={() => setActiveTab(tab)}
+              >
+                <span className={`text-[14px] ${activeTab === tab ? 'text-white' : 'text-gray-500'}`}>
+                  {tab}
+                </span>
+                <div className={`h-[3px] w-full rounded-full transition-colors ${activeTab === tab ? 'bg-yellow' : 'bg-transparent'}`} />
+              </button>
             ))}
           </div>
+          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-white">
+            Explore All
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+
+        {/* Image cards */}
+        <div className="relative flex gap-6 items-stretch w-full">
+          {journeys.map((j) => (
+            <div key={j.label} className="flex-1 h-[220px] rounded-lg relative overflow-hidden">
+              <img src={j.image} alt={j.label} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-black/40 rounded-lg" />
+              <span className="absolute inset-0 flex items-center justify-center text-white text-[18px] font-bold leading-[1.2]">
+                {j.label}
+              </span>
+            </div>
+          ))}
+
+          {/* Next arrow */}
           <button
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-gray-900 font-bold text-xl"
+            className="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-900 z-10"
             aria-label="Next"
           >
-            ›
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </button>
         </div>
+
       </div>
     </section>
   )
