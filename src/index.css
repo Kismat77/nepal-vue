@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gray-900: #1b1916;
+  --color-gray-700: #54504c;
+  --color-gray-600: #726e6a;
+  --color-gray-500: #918d89;
+  --color-gray-200: #e8e7e5;
+  --color-gray-100: #f8f7f6;
+  --color-gray-0: #ffffff;
+  --color-yellow: #ffda07;
+  --color-teal: #1c5358;
+
+  --font-family-body: 'Hanken Grotesk', sans-serif;
+  --font-family-title: 'Hanken Grotesk', sans-serif;
+  --font-family-nav: 'DM Sans', sans-serif;
+}
