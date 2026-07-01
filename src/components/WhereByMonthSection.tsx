@@ -1,42 +1,78 @@
 import { useState } from 'react'
+import imgChitwan from '../assets/images/month-chitwan.webp'
+import imgPokhara from '../assets/images/month-pokhara.webp'
+import imgKathmandu from '../assets/images/month-kathmandu.webp'
+import imgLumbini from '../assets/images/month-lumbini.webp'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+const destinations = [
+  { region: 'Bagmati',  name: 'Chitwan',          desc: 'Dry season — best wildlife visibility',      image: imgChitwan },
+  { region: 'Gandaki',  name: 'Pokhara',           desc: 'Crystal clear Annapurna views, quiet trails', image: imgPokhara },
+  { region: 'Bagmati',  name: 'Kathmandu Valley',  desc: 'Low crowds, crisp air, cultural festivals',  image: imgKathmandu },
+  { region: 'Lumbini',  name: 'Lumbini',           desc: 'Low crowds, crisp air, cultural festivals',  image: imgLumbini },
+]
+
+const gradient = 'linear-gradient(to top, rgba(27,25,22,0.82) 0%, rgba(27,25,22,0.2) 50%, rgba(0,0,0,0) 75%)'
+
 export default function WhereByMonthSection() {
-  const [activeMonth, setActiveMonth] = useState('Oct')
+  const [activeMonth, setActiveMonth] = useState('Jan')
 
   return (
-    <section className="py-16 px-20">
-      <div className="max-w-[1280px] mx-auto w-full">
-        <div className="flex items-end justify-between mb-6">
+    <section className="bg-gray-900 py-16 px-20">
+      <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
+
+        {/* Header */}
+        <div className="flex items-end justify-between">
           <div className="flex flex-col gap-4">
-            <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Where to go, by month</h2>
-            <p className="text-gray-600 text-[16px]">Select a month to see which destinations are at their peak.</p>
+            <h2 className="text-[40px] font-bold leading-[1.2] text-white">Where to go, by month</h2>
+            <p className="text-gray-100 text-[14px]">Select a month to see which destinations are at their peak.</p>
           </div>
         </div>
 
-        <div className="flex items-center justify-between mb-8">
+        {/* Months + button row */}
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
             {months.map((month) => (
               <button
                 key={month}
-                className={`text-[14px] text-gray-900 pb-1 relative border-b-[3px] ${
-                  activeMonth === month ? 'border-yellow' : 'border-transparent'
-                }`}
+                className="flex flex-col gap-1 items-center"
                 onClick={() => setActiveMonth(month)}
               >
-                {month}
+                <span className={`text-[14px] ${activeMonth === month ? 'text-white' : 'text-gray-500'}`}>
+                  {month}
+                </span>
+                <div className={`h-[3px] w-full rounded-full ${activeMonth === month ? 'bg-yellow' : 'bg-transparent'}`} />
               </button>
             ))}
           </div>
-          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-700">View All Destinations →</a>
+          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-white">
+            See Full Calendar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
         </div>
 
-        <div className="flex gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex-1 h-[268px] rounded-lg bg-gray-200" />
+        {/* Destination cards */}
+        <div className="flex gap-[22px]">
+          {destinations.map((d) => (
+            <div key={d.name} className="flex-1 relative rounded-lg overflow-hidden flex flex-col justify-between p-4 min-h-[237px]">
+              <img src={d.image} alt={d.name} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0" style={{ backgroundImage: gradient }} />
+              {/* Region tag - top */}
+              <span className="relative self-start bg-teal text-white text-[12px] font-bold px-2.5 py-1 rounded">
+                {d.region}
+              </span>
+              {/* Name + desc - bottom */}
+              <div className="relative flex flex-col gap-1">
+                <p className="text-white text-[25px] font-bold leading-[1.2]">{d.name}</p>
+                <p className="text-gray-100 text-[14px]">{d.desc}</p>
+              </div>
+            </div>
           ))}
         </div>
+
       </div>
     </section>
   )

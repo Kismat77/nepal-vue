@@ -1,100 +1,140 @@
 import { useState } from 'react'
+import imgEBC from '../assets/images/trip-ebc.webp'
+import imgAnnapurnaBC from '../assets/images/trip-annapurna-bc.webp'
+import imgPoonHill from '../assets/images/trip-poon-hill.webp'
+import imgIslandPeak from '../assets/images/trip-island-peak.webp'
+
+const difficultyColor: Record<string, string> = {
+  Challenging: '#a6402e',
+  Moderate:    '#b5740f',
+  Easy:        '#3e7a4e',
+}
 
 const trips = [
   {
+    image: imgEBC,
+    days: '14 Days',
     title: 'Everest Base Camp Trek',
-    region: 'Khumbu',
     difficulty: 'Challenging',
     waypoints: ['Lukla', 'Namche', 'Tengboche', 'Kala Patthar', 'EBC'],
     price: '$1,300',
   },
   {
-    title: 'Annapurna Circuit',
-    region: 'Annapurna',
+    image: imgAnnapurnaBC,
+    days: '5 Days',
+    title: 'Annapurna Base Camp Trek',
     difficulty: 'Moderate',
-    waypoints: ['Besisahar', 'Manang', 'Thorong La', 'Muktinath'],
-    price: '$1,200',
+    waypoints: ['Pokhara', 'Ghandruk', 'Chhomrong', 'Jhinu', 'ABC'],
+    price: '$600',
   },
   {
-    title: 'Langtang Valley',
-    region: 'Langtang',
-    difficulty: 'Moderate',
-    waypoints: ['Syabrubesi', 'Lama Hotel', 'Kyanjin'],
-    price: '$900',
+    image: imgPoonHill,
+    days: '4 Days',
+    title: 'Ghorepani Poon Hill Trek',
+    difficulty: 'Easy',
+    waypoints: ['Nayapul', 'Ghorepani', 'Poon Hill', 'Ghandruk'],
+    price: '$300',
   },
   {
-    title: 'Upper Mustang',
-    region: 'Mustang',
+    image: imgIslandPeak,
+    days: '16 Days',
+    title: 'Island Peak Climbing',
     difficulty: 'Challenging',
-    waypoints: ['Jomsom', 'Kagbeni', 'Lo Manthang'],
-    price: '$1,800',
+    waypoints: ['Everest trail', 'Chhukhung', 'Island Peak 6,189m'],
+    price: '$2,300',
   },
 ]
 
-const tabs = ['All', 'Trekking']
+const tabs = ['Trips', 'Adventure']
 
 export default function TripsSection() {
-  const [activeTab, setActiveTab] = useState('All')
+  const [activeTab, setActiveTab] = useState('Trips')
 
   return (
-    <section className="pt-[65px] pb-16 px-20">
-      <div className="max-w-[1280px] mx-auto w-full">
-        <div className="flex items-end justify-between mb-6">
-          <div className="flex flex-col gap-4">
-            <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Trips &amp; Tours</h2>
+    <section className="border-t border-gray-200 pt-[65px] pb-16 px-20">
+      <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
+
+        {/* Header */}
+        <div className="flex flex-col gap-4">
+          <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Most Popular</h2>
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-6">
               {tabs.map((tab) => (
                 <button
                   key={tab}
-                  className={`pb-1 text-[14px] border-b-[3px] ${
-                    activeTab === tab
-                      ? 'text-gray-900 border-yellow'
-                      : 'text-gray-500 border-transparent'
-                  }`}
+                  className="flex flex-col gap-1 items-start"
                   onClick={() => setActiveTab(tab)}
                 >
-                  {tab}
+                  <span className={`text-[14px] ${activeTab === tab ? 'text-gray-900' : 'text-gray-500'}`}>
+                    {tab}
+                  </span>
+                  <div className={`h-[3px] w-full rounded-full ${activeTab === tab ? 'bg-yellow' : 'bg-transparent'}`} />
                 </button>
               ))}
             </div>
+            <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-900">
+              Explore All
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
           </div>
-          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-700">View All →</a>
         </div>
 
-        <div className="grid grid-cols-4 gap-6">
+        {/* Cards */}
+        <div className="flex gap-6">
           {trips.map((trip) => (
-            <div key={trip.title} className="rounded-lg border border-gray-200 overflow-hidden">
-              <div className="w-full h-[180px] bg-gray-200 relative">
-                <span className="absolute top-4 left-4 bg-yellow px-2.5 py-1 rounded text-[12px] font-bold text-gray-900">
-                  {trip.region}
-                </span>
+            <div key={trip.title} className="relative flex-1 bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col">
+              {/* Image */}
+              <div className="h-[180px] relative shrink-0 w-full">
+                <img src={trip.image} alt={trip.title} className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.28)] to-transparent" />
               </div>
-              <div className="p-4 flex flex-col gap-3">
-                <h3 className="text-[16px] font-bold text-gray-900">{trip.title}</h3>
-                <div className="flex items-center gap-2 text-[14px] text-gray-600">
-                  <span className="w-2 h-2 rounded-full bg-gray-400 shrink-0" />
-                  {trip.difficulty}
+              {/* Days pill */}
+              <div className="absolute top-4 left-4 bg-[rgba(27,25,22,0.7)] border border-[#918d89] rounded-[36px] px-[10px] py-[4px]">
+                <span className="text-white text-[12px] font-bold">{trip.days}</span>
+              </div>
+
+              {/* Content */}
+              <div className="p-4 flex flex-col gap-4 flex-1">
+                <div className="flex flex-col gap-2">
+                  <p className="text-[16px] font-bold text-gray-900 leading-[1.2]">{trip.title}</p>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="shrink-0 w-[7px] h-[7px] rounded-[3.5px]"
+                      style={{ backgroundColor: difficultyColor[trip.difficulty] }}
+                    />
+                    <span className="text-[12px] text-gray-600">{trip.difficulty}</span>
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+
+                {/* Waypoints */}
+                <div className="flex flex-wrap gap-2">
                   {trip.waypoints.map((wp) => (
-                    <span key={wp} className="border border-gray-200 rounded px-2 py-1 text-[12px] text-gray-600">
+                    <span key={wp} className="bg-[#f8f7f6] border border-[#e8e7e5] rounded px-[9px] py-[4px] text-[12px] text-gray-600">
                       {wp}
                     </span>
                   ))}
                 </div>
-                <div className="flex items-center justify-between mt-1">
+
+                {/* Price + button */}
+                <div className="flex items-center justify-between mt-auto">
                   <div className="flex flex-col">
-                    <span className="text-[12px] text-gray-500">From</span>
-                    <span className="text-[22px] font-bold text-gray-900">{trip.price}</span>
+                    <span className="text-[12px] text-gray-600">From</span>
+                    <span className="text-[18px] font-bold text-gray-900 leading-[1.2]">{trip.price}</span>
                   </div>
-                  <button className="bg-yellow px-4 py-2 rounded font-bold text-[14px] text-gray-900">
-                    Book Now
+                  <button className="bg-gray-900 text-white text-[14px] font-bold rounded-full px-5 py-3 flex items-center gap-1.5">
+                    View Trip
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
                   </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )

@@ -24,7 +24,7 @@ export default function HeroSection() {
     <section className="bg-white py-20 px-20 flex flex-col items-center">
       <div className="max-w-[1280px] mx-auto w-full flex flex-col items-center gap-8">
         <h1 className="text-[49px] font-bold leading-[1.2] text-gray-900 text-center">
-          Explore Nepal — where to go, and what to do
+          Explore Nepal - where to go, and what to do
         </h1>
         <div className="border border-gray-200 rounded-full flex items-center w-[434px] pl-5 pr-1.5 py-1.5">
           <input
