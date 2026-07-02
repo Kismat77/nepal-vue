@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import imgSunny from '../assets/images/season-pokhara-sunny.webp'
 import imgCloudy from '../assets/images/season-pokhara-cloudy.webp'
 
@@ -32,6 +33,30 @@ const features = [
 ]
 
 export default function SeasonComparisonSection() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [position, setPosition] = useState(50)
+  const [dragging, setDragging] = useState(false)
+
+  const updateFromClientX = useCallback((clientX: number) => {
+    const el = containerRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const pct = ((clientX - rect.left) / rect.width) * 100
+    setPosition(Math.min(100, Math.max(0, pct)))
+  }, [])
+
+  useEffect(() => {
+    if (!dragging) return
+    const onMove = (e: PointerEvent) => updateFromClientX(e.clientX)
+    const onUp = () => setDragging(false)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+  }, [dragging, updateFromClientX])
+
   return (
     <section className="py-16 px-20">
       <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
@@ -44,33 +69,55 @@ export default function SeasonComparisonSection() {
           </p>
         </div>
 
-        {/* Split image comparison */}
-        <div className="relative w-full h-[640px] rounded-2xl overflow-hidden">
-          {/* Left — sunny */}
+        {/* Split image comparison — drag the handle to reveal before/after */}
+        <div
+          ref={containerRef}
+          className={`relative w-full h-[640px] rounded-2xl overflow-hidden select-none ${dragging ? 'cursor-ew-resize' : 'cursor-grab'}`}
+        >
+          {/* Left — sunny (base layer, always full) */}
           <img
             src={imgSunny}
             alt="Pokhara sunny season"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            draggable={false}
           />
-          {/* Right — cloudy: clip to right half */}
-          <div className="absolute inset-0 left-1/2 overflow-hidden">
+          {/* Right — cloudy: clipped to the area right of the handle */}
+          <div
+            className="absolute inset-0 overflow-hidden"
+            style={{ clipPath: `inset(0 0 0 ${position}%)` }}
+          >
             <img
               src={imgCloudy}
               alt="Pokhara off season"
-              className="absolute top-0 right-0 h-full w-[200%] max-w-none object-cover object-left"
-              style={{ left: '-100%' }}
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              draggable={false}
             />
           </div>
-          {/* Center divider line */}
-          <div className="absolute inset-y-0 left-1/2 w-px bg-white/60" />
-          {/* Center swap button */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45">
-            <div className="bg-yellow border-[3px] border-white rounded-[40px] p-2 flex items-center justify-center">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="-rotate-45">
-                <polyline points="15 3 21 3 21 9" />
-                <polyline points="9 21 3 21 3 15" />
-                <line x1="21" y1="3" x2="14" y2="10" />
-                <line x1="3" y1="21" x2="10" y2="14" />
+          {/* Divider line */}
+          <div
+            className="absolute inset-y-0 w-px bg-white/60 pointer-events-none"
+            style={{ left: `${position}%` }}
+          />
+          {/* Drag handle */}
+          <div
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 touch-none"
+            style={{ left: `${position}%` }}
+            onPointerDown={(e) => {
+              e.preventDefault()
+              setDragging(true)
+              updateFromClientX(e.clientX)
+            }}
+            role="slider"
+            aria-label="Compare seasons"
+            aria-valuenow={Math.round(position)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div className="bg-yellow border-[3px] border-white rounded-[40px] p-2 flex items-center justify-center cursor-ew-resize">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="7 8 3 12 7 16" />
+                <polyline points="17 8 21 12 17 16" />
+                <line x1="3" y1="12" x2="21" y2="12" />
               </svg>
             </div>
           </div>

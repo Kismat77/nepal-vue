@@ -84,10 +84,10 @@ export default function TripsSection() {
         {/* Cards */}
         <div className="flex gap-6">
           {trips.map((trip) => (
-            <div key={trip.title} className="relative flex-1 bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col">
+            <div key={trip.title} className="group relative flex-1 bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-lg">
               {/* Image */}
-              <div className="h-[180px] relative shrink-0 w-full">
-                <img src={trip.image} alt={trip.title} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="h-[180px] relative shrink-0 w-full overflow-hidden">
+                <img src={trip.image} alt={trip.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.28)] to-transparent" />
               </div>
               {/* Days pill */}

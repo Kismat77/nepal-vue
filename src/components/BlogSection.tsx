@@ -48,8 +48,10 @@ export default function BlogSection() {
         </div>
         <div className="grid grid-cols-4 gap-6">
           {posts.map((post) => (
-            <article key={post.title} className="flex flex-col gap-4">
-              <img src={post.image} alt={post.title} className="w-full h-[180px] rounded-lg object-cover bg-gray-200" />
+            <article key={post.title} className="group flex flex-col gap-4">
+              <div className="w-full h-[180px] rounded-lg overflow-hidden bg-gray-200">
+                <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              </div>
               <div className="flex flex-col gap-2">
                 <span className="bg-yellow px-2.5 py-1 rounded text-[12px] font-bold text-gray-900 self-start">
                   {post.tag}

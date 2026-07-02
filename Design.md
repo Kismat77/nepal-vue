@@ -8,20 +8,20 @@ Canvas: `Landing Page` (14175:8821) — 1440 × 6780px
 
 ## Page Structure
 
-| # | Section | Figma Frame | Y offset | Height |
-|---|---------|-------------|----------|--------|
-| 1 | Top Utility Bar | 14175:9393 | 0 | 98 |
-| 2 | Hero | 14175:8846 | 98 | 558 |
-| 3 | Destinations / Journeys | 14175:8884 | 656 | 464 |
-| 4 | Seasonal / When to Go | 14175:8910 | 1120 | 940 |
-| 5 | Blog Articles | 14175:8956 | 2060 | 478 |
-| 6 | Where By Month | 14175:9000 | 2538 | 565 |
-| 7 | Season Comparison | 14175:9073 | 3103 | 997 |
-| 8 | Trips & Tours | 14175:9106 | 4100 | 635 |
-| 9 | Instagram / UGC | 14175:9127 | 4735 | 636 |
-| 10 | Travel Essentials | 14175:9201 | 5371 | 578 |
-| 11 | Newsletter | 14175:9259 | 5949 | 341 |
-| 12 | Footer | 14175:9269 | 6290 | 491 |
+| #   | Section                 | Figma Frame | Y offset | Height |
+| --- | ----------------------- | ----------- | -------- | ------ |
+| 1   | Top Utility Bar         | 14175:9393  | 0        | 98     |
+| 2   | Hero                    | 14175:8846  | 98       | 558    |
+| 3   | Destinations / Journeys | 14175:8884  | 656      | 464    |
+| 4   | Seasonal / When to Go   | 14175:8910  | 1120     | 940    |
+| 5   | Blog Articles           | 14175:8956  | 2060     | 478    |
+| 6   | Where By Month          | 14175:9000  | 2538     | 565    |
+| 7   | Season Comparison       | 14175:9073  | 3103     | 997    |
+| 8   | Trips & Tours           | 14175:9106  | 4100     | 635    |
+| 9   | Instagram / UGC         | 14175:9127  | 4735     | 636    |
+| 10  | Travel Essentials       | 14175:9201  | 5371     | 578    |
+| 11  | Newsletter              | 14175:9259  | 5949     | 341    |
+| 12  | Footer                  | 14175:9269  | 6290     | 491    |
 
 ---
 
@@ -32,6 +32,7 @@ Canvas: `Landing Page` (14175:8821) — 1440 × 6780px
 1440 × 98px. Two rows.
 
 **Row 1** (1440 × 33px): currency + language selectors, right-aligned.
+
 - Currency: "USD" label + `CaretDown` icon
 - Language: flag icon + "EN" label + `CaretDown` icon
 
@@ -52,6 +53,7 @@ Canvas: `Landing Page` (14175:8821) — 1440 × 6780px
   - Search button (14175:8853): 40 × 40px, `MagnifyingGlass` icon
 
 **Category Container** (14175:8857) — y: 314 within hero, 1280 × 164px:
+
 - **Category Header** (14175:8858): 2 tabs side by side
   - Tab 1: "Category Title" (83px) + active indicator (83 × 3px underline)
   - Tab 2: "Category Title" (57px) + indicator
@@ -82,6 +84,7 @@ Contains `Journey` component instance (14175:8901) at position 3.
 - **"View All" Button**: right-aligned
 
 **Image Slider** (14175:8917): 1280 × 700px, 2 columns:
+
 - Left: single image (628 × 700px)
 - Right: 2-column grid (628 × 700px total)
   - Top-left: 302 × 299px
@@ -101,6 +104,7 @@ Contains `Journey` component instance (14175:8901) at position 3.
 **4-column BlogCard grid** (14175:8963): 1280 × 302px, cards 302 × 302px, 24px gap.
 
 **BlogCard anatomy:**
+
 ```
 BlogImage (302 × 180px, rounded-rectangle)
 Content (302 × 106px, y: 196)
@@ -121,6 +125,7 @@ Content (302 × 106px, y: 196)
 - **Subtitle**: "Select a month to see which destinations are at their best"
 
 **Month Filter** (14175:9009): 1280px wide row, 2 items:
+
 - **Month List** (14175:9010): 12 `MonthItem` frames, ~20–32px each, total 561px
   - Each item: month label + 3px underline indicator
 - **"View All Destinations" Button** (14175:9047): 131 × 17px, right-aligned
@@ -137,12 +142,14 @@ Content (302 × 106px, y: 196)
 - **Subtitle**: "The same valley is unforgettable in October and in..."
 
 **Image Comparison Box** (14175:9079): 1280 × 640px.
+
 - Left photo: "Pokhara Photo 1" (1280 × 834px, cropped)
 - Right photo: "Cloudy Off-Season Photo" (636 × 834px)
 - Divider line at x: 640
 - `ArrowsOutSimple` icon (68 × 68px) centered on divider
 
 **3 Feature Points** (14175:9085): horizontal row, 385px each.
+
 - CalendarBlank icon → "From rhino safaris in Chitwan to high passes in Mustang..."
 - Clock icon → "'Spring' covers February to May. We tell you which months..."
 - Section Icon → "Dashain crowds or empty trails — we flag both so you..."
@@ -157,6 +164,7 @@ Content (302 × 106px, y: 196)
 - **4-column TripCard grid**: 1280 × 390px, cards 302 × 390px, 24px gap
 
 **TripCard anatomy** (`Trips` component — 14175:9123):
+
 ```
 Frame 50 (302 × 180px)
   BlogImage (302 × 180px, rounded-rectangle)
@@ -186,6 +194,7 @@ Content (302 × 210px)
 **5 Instagram photos** (14175:9140): 1280 × 370px row, cards 236.8 × 370px, 24px gap.
 
 Each card:
+
 ```
 Photo (236.8 × 333px, rounded-rectangle)
 Stats row (y: 349, 190px wide)
@@ -205,15 +214,16 @@ Stats row (y: 349, 190px wide)
 
 **5-column info cards** (14175:9208): 1280 × 313px, cards 236.8 × 313px, 24px gap.
 
-| Card | Icon | Subtitle |
-|------|------|---------|
-| 1 | FileText | Visa info |
-| 2 | ShieldCheck | Safety / Insurance |
-| 3 | Bus | Getting around / Transport |
-| 4 | Heartbeat | Health |
-| 5 | WifiHigh | Connectivity |
+| Card | Icon        | Subtitle                   |
+| ---- | ----------- | -------------------------- |
+| 1    | FileText    | Visa info                  |
+| 2    | ShieldCheck | Safety / Insurance         |
+| 3    | Bus         | Getting around / Transport |
+| 4    | Heartbeat   | Health                     |
+| 5    | WifiHigh    | Connectivity               |
 
 Each card anatomy:
+
 ```
 Icon container (36 × 36px, x:25 y:25)
 Heading 3 (Subtitle, x:25 y:73)
@@ -240,6 +250,7 @@ CTA link Button (x:25 y:274)
 1440 × 491px. 80px side margins.
 
 **Top row** (1280 × 98px):
+
 - `Logo` instance (191 × 40px, left)
 - Tagline: "Your guide to where to go and what to do in Nepal..." (320px)
 - Social buttons (right, 128 × 36px): Instagram, X/Twitter, YouTube
@@ -259,6 +270,7 @@ CTA link Button (x:25 y:274)
 **Divider line** (y: 377)
 
 **Legal bar** (y: 401, 1280 × 18px):
+
 - Copyright text (left)
 - 3 legal links: Privacy Policy / Terms of Service / Cookie Settings (right)
 
@@ -266,18 +278,18 @@ CTA link Button (x:25 y:274)
 
 ## Component Inventory
 
-| Component | Type | Figma ID | Notes |
-|-----------|------|----------|-------|
-| `Nav` | Instance | 14175:9407 | Full navigation bar |
-| `Logo` | Instance | 14175:9274 | Brand logo |
-| `Button` | Instance | Various | Multiple variants |
-| `Journey` | Instance | 14175:8901 | Journey card |
-| `Trips` | Instance | 14175:9123 | Trip card with slots |
-| `BlogCard` | Frame | 14175:8964 | Article card |
-| `Tab` | Frame | 14175:8889 | Tab with active indicator |
-| `MonthItem` | Frame | 14175:9011 | Month selector item |
-| `InstagramCard` | Frame | 14175:9141 | UGC photo card |
-| `EssentialCard` | Frame | 14175:9209 | Info card with icon |
+| Component       | Type     | Figma ID   | Notes                     |
+| --------------- | -------- | ---------- | ------------------------- |
+| `Nav`           | Instance | 14175:9407 | Full navigation bar       |
+| `Logo`          | Instance | 14175:9274 | Brand logo                |
+| `Button`        | Instance | Various    | Multiple variants         |
+| `Journey`       | Instance | 14175:8901 | Journey card              |
+| `Trips`         | Instance | 14175:9123 | Trip card with slots      |
+| `BlogCard`      | Frame    | 14175:8964 | Article card              |
+| `Tab`           | Frame    | 14175:8889 | Tab with active indicator |
+| `MonthItem`     | Frame    | 14175:9011 | Month selector item       |
+| `InstagramCard` | Frame    | 14175:9141 | UGC photo card            |
+| `EssentialCard` | Frame    | 14175:9209 | Info card with icon       |
 
 ---
 
@@ -296,14 +308,14 @@ Phosphor Icons. All icons from design:
 
 ## Layout System
 
-| Token | Value |
-|-------|-------|
-| Viewport design width | 1440px |
-| Content max-width | 1280px |
-| Side margin | 80px |
+| Token                        | Value   |
+| ---------------------------- | ------- |
+| Viewport design width        | 1440px  |
+| Content max-width            | 1280px  |
+| Side margin                  | 80px    |
 | Standard section padding-top | 64–65px |
-| Standard card gap | 24px |
-| Image grid gap | 16px |
-| 4-col card width | 302px |
-| 5-col card width | 236.8px |
-| 4-col destination width | 303.5px |
+| Standard card gap            | 24px    |
+| Image grid gap               | 16px    |
+| 4-col card width             | 302px   |
+| 5-col card width             | 236.8px |
+| 4-col destination width      | 303.5px |

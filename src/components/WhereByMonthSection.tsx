@@ -57,8 +57,8 @@ export default function WhereByMonthSection() {
         {/* Destination cards */}
         <div className="flex gap-[22px]">
           {destinations.map((d) => (
-            <div key={d.name} className="flex-1 relative rounded-lg overflow-hidden flex flex-col justify-between p-4 min-h-[237px]">
-              <img src={d.image} alt={d.name} className="absolute inset-0 w-full h-full object-cover" />
+            <div key={d.name} className="group flex-1 relative rounded-lg overflow-hidden flex flex-col justify-between p-4 min-h-[237px]">
+              <img src={d.image} alt={d.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
               <div className="absolute inset-0" style={{ backgroundImage: gradient }} />
               {/* Region tag - top */}
               <span className="relative self-start bg-teal text-white text-[12px] font-bold px-2.5 py-1 rounded">

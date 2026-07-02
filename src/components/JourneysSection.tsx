@@ -52,8 +52,8 @@ export default function JourneysSection() {
         {/* Image cards */}
         <div className="relative flex gap-6 items-stretch w-full">
           {journeys.map((j) => (
-            <div key={j.label} className="flex-1 h-[220px] rounded-lg relative overflow-hidden">
-              <img src={j.image} alt={j.label} className="absolute inset-0 w-full h-full object-cover" />
+            <div key={j.label} className="group flex-1 h-[220px] rounded-lg relative overflow-hidden">
+              <img src={j.image} alt={j.label} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
               <div className="absolute inset-0 bg-black/40 rounded-lg" />
               <span className="absolute inset-0 flex items-center justify-center text-white text-[18px] font-bold leading-[1.2]">
                 {j.label}
