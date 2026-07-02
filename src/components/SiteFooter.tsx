@@ -29,9 +29,9 @@ const footerLinks = [
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-gray-900 pt-12 px-20">
+    <footer className="bg-gray-900 pt-10 sm:pt-12 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1280px] mx-auto">
-        <div className="flex justify-between items-end pb-6 border-b border-white/10">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pb-6 border-b border-white/10">
           <div>
             <img src={logoSrc} alt="NepalVue" className="h-8 w-auto" />
             <p className="text-gray-200 text-[14px] max-w-[320px] mt-4">
@@ -59,7 +59,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="grid grid-cols-6 gap-6 py-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8 py-6">
           {footerLinks.map((col) => (
             <div key={col.title}>
               <div className="text-gray-200 text-[12px] font-bold uppercase mb-2">{col.title}</div>
@@ -74,7 +74,7 @@ export default function SiteFooter() {
           ))}
         </div>
 
-        <div className="flex justify-between items-center pt-6 border-t border-white/10 text-gray-200 text-[12px] pb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-6 border-t border-white/10 text-gray-200 text-[12px] pb-8">
           <p>© 2026 NepalVue. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-white">Privacy policy</a>

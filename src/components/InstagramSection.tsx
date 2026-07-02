@@ -51,13 +51,13 @@ function RepeatIcon() {
 
 export default function InstagramSection() {
   return (
-    <section className="border-t border-gray-200 pt-[65px] pb-16 px-20">
+    <section className="border-t border-gray-200 pt-10 sm:pt-12 lg:pt-[65px] pb-10 sm:pb-12 lg:pb-16 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
 
         {/* Header */}
-        <div className="flex items-end justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="flex flex-col gap-4">
-            <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Nepal, from the feed</h2>
+            <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold leading-[1.2] text-gray-900">Nepal, from the feed</h2>
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-1 text-gray-600">
                 <InstagramLogoIcon />
@@ -66,7 +66,7 @@ export default function InstagramSection() {
               <span className="text-[14px] text-gray-600">Tag #NepalVue to be featured.</span>
             </div>
           </div>
-          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-700">
+          <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-700 shrink-0">
             Follow Us
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="9 18 15 12 9 6" />
@@ -75,10 +75,10 @@ export default function InstagramSection() {
         </div>
 
         {/* Photos */}
-        <div className="flex gap-6">
+        <div className="flex gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {photos.map((photo, i) => (
-            <div key={i} className="group flex flex-1 flex-col gap-4">
-              <div className="h-[333px] w-full relative rounded-lg overflow-hidden">
+            <div key={i} className="group flex flex-col gap-4 w-[60%] sm:w-[220px] lg:w-auto lg:flex-1 shrink-0 snap-start">
+              <div className="h-[280px] sm:h-[333px] w-full relative rounded-lg overflow-hidden">
                 <img src={photo.image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
               </div>
               <div className="flex gap-3 text-[14px] text-gray-600">

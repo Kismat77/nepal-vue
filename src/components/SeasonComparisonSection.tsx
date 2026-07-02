@@ -58,12 +58,12 @@ export default function SeasonComparisonSection() {
   }, [dragging, updateFromClientX])
 
   return (
-    <section className="py-16 px-20">
+    <section className="py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
 
         {/* Header */}
         <div className="flex flex-col gap-4 max-w-[620px]">
-          <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">We tell you when, not just where</h2>
+          <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold leading-[1.2] text-gray-900">We tell you when, not just where</h2>
           <p className="text-gray-600 text-[16px] leading-[1.5]">
             The same valley is unforgettable in October and invisible in July. We tell you exactly when each place is at its peak — so you never travel all this way for a cloud.
           </p>
@@ -72,7 +72,7 @@ export default function SeasonComparisonSection() {
         {/* Split image comparison — drag the handle to reveal before/after */}
         <div
           ref={containerRef}
-          className={`relative w-full h-[640px] rounded-2xl overflow-hidden select-none ${dragging ? 'cursor-ew-resize' : 'cursor-grab'}`}
+          className={`relative w-full h-[320px] sm:h-[420px] lg:h-[640px] rounded-2xl overflow-hidden select-none ${dragging ? 'cursor-ew-resize' : 'cursor-grab'}`}
         >
           {/* Left — sunny (base layer, always full) */}
           <img
@@ -113,8 +113,8 @@ export default function SeasonComparisonSection() {
             aria-valuemin={0}
             aria-valuemax={100}
           >
-            <div className="bg-yellow border-[3px] border-white rounded-[40px] p-2 flex items-center justify-center cursor-ew-resize">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <div className="bg-yellow border-[3px] border-white rounded-[40px] p-1.5 sm:p-2 flex items-center justify-center cursor-ew-resize">
+              <svg width="24" height="24" className="sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="7 8 3 12 7 16" />
                 <polyline points="17 8 21 12 17 16" />
                 <line x1="3" y1="12" x2="21" y2="12" />
@@ -124,9 +124,9 @@ export default function SeasonComparisonSection() {
         </div>
 
         {/* Feature cards */}
-        <div className="flex gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {features.map((f) => (
-            <div key={f.title} className="flex gap-3.5 flex-1">
+            <div key={f.title} className="flex gap-3.5">
               <div className="bg-gray-100 rounded p-2 shrink-0 self-start">
                 {f.icon}
               </div>

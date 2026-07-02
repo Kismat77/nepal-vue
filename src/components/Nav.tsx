@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import logoSrc from '../assets/logo-dark.svg'
 
 const navLinks = [
@@ -25,26 +26,82 @@ function PhoneCallIcon() {
   )
 }
 
-export default function Nav() {
+function MenuIcon() {
   return (
-    <nav className="bg-white border-b border-black/8 h-[65px] flex items-center justify-between px-20">
-      <img src={logoSrc} alt="NepalVue" className="h-8 w-auto" />
-      <div className="flex items-center gap-1">
-        {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href="#"
-            className="font-['DM_Sans'] font-medium text-[14px] text-gray-900 px-3 py-1.5 rounded-lg hover:bg-gray-100 flex items-center gap-1"
-          >
-            {link.label}
-            {link.hasDropdown && <CaretDownIcon />}
-          </a>
-        ))}
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  )
+}
+
+export default function Nav() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <nav className="bg-white border-b border-black/8 px-4 sm:px-6 lg:px-20">
+      <div className="h-[65px] flex items-center justify-between">
+        <img src={logoSrc} alt="NepalVue" className="h-7 lg:h-8 w-auto" />
+
+        {/* Desktop links */}
+        <div className="hidden lg:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              href="#"
+              className="font-['DM_Sans'] font-medium text-[14px] text-gray-900 px-3 py-1.5 rounded-lg hover:bg-gray-100 flex items-center gap-1"
+            >
+              {link.label}
+              {link.hasDropdown && <CaretDownIcon />}
+            </a>
+          ))}
+        </div>
+
+        <button className="hidden lg:flex items-center gap-1.5 bg-yellow rounded-full px-5 py-3 font-bold text-[14px] text-gray-900">
+          Contact Us
+          <PhoneCallIcon />
+        </button>
+
+        {/* Mobile menu toggle */}
+        <button
+          className="lg:hidden text-gray-900"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+        >
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
       </div>
-      <button className="flex items-center gap-1.5 bg-yellow rounded-full px-5 py-3 font-bold text-[14px] text-gray-900">
-        Contact Us
-        <PhoneCallIcon />
-      </button>
+
+      {/* Mobile menu panel */}
+      {open && (
+        <div className="lg:hidden border-t border-black/8 py-4 flex flex-col gap-1">
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              href="#"
+              className="font-['DM_Sans'] font-medium text-[14px] text-gray-900 px-3 py-2.5 rounded-lg hover:bg-gray-100 flex items-center justify-between"
+            >
+              {link.label}
+              {link.hasDropdown && <CaretDownIcon />}
+            </a>
+          ))}
+          <button className="mt-2 flex items-center justify-center gap-1.5 bg-yellow rounded-full px-5 py-3 font-bold text-[14px] text-gray-900">
+            Contact Us
+            <PhoneCallIcon />
+          </button>
+        </div>
+      )}
     </nav>
   )
 }

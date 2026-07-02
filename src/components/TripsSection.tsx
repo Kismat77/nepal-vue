@@ -51,14 +51,14 @@ export default function TripsSection() {
   const [activeTab, setActiveTab] = useState('Trips')
 
   return (
-    <section className="border-t border-gray-200 pt-[65px] pb-16 px-20">
+    <section className="border-t border-gray-200 pt-10 sm:pt-12 lg:pt-[65px] pb-10 sm:pb-12 lg:pb-16 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
 
         {/* Header */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Most Popular</h2>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-6">
+          <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold leading-[1.2] text-gray-900">Most Popular</h2>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4 sm:gap-6">
               {tabs.map((tab) => (
                 <button
                   key={tab}
@@ -72,7 +72,7 @@ export default function TripsSection() {
                 </button>
               ))}
             </div>
-            <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-900">
+            <a href="#" className="flex items-center gap-1 text-[14px] font-bold text-gray-900 shrink-0">
               Explore All
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="9 18 15 12 9 6" />
@@ -82,9 +82,9 @@ export default function TripsSection() {
         </div>
 
         {/* Cards */}
-        <div className="flex gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {trips.map((trip) => (
-            <div key={trip.title} className="group relative flex-1 bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-lg">
+            <div key={trip.title} className="group relative bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-lg">
               {/* Image */}
               <div className="h-[180px] relative shrink-0 w-full overflow-hidden">
                 <img src={trip.image} alt={trip.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />

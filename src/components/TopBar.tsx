@@ -18,7 +18,7 @@ function GlobeIcon() {
 
 export default function TopBar() {
   return (
-    <div className="bg-white border-b border-black/8 h-[33px] flex items-center justify-end gap-5 px-20">
+    <div className="bg-white border-b border-black/8 h-[33px] flex items-center justify-end gap-5 px-4 sm:px-6 lg:px-20">
       <div className="flex items-center gap-1 text-[12px] text-gray-500 cursor-pointer">
         <span>USD</span>
         <CaretDownIcon />

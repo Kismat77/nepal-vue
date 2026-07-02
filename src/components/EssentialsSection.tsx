@@ -88,13 +88,13 @@ const cards = [
 
 export default function EssentialsSection() {
   return (
-    <section className="border-t border-gray-200 pt-[65px] pb-16 px-20">
+    <section className="border-t border-gray-200 pt-10 sm:pt-12 lg:pt-[65px] pb-10 sm:pb-12 lg:pb-16 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1280px] mx-auto w-full flex flex-col gap-6">
         <div className="max-w-[620px] flex flex-col gap-4">
-          <h2 className="text-[40px] font-bold leading-[1.2] text-gray-900">Know before you go</h2>
+          <h2 className="text-[28px] sm:text-[32px] lg:text-[40px] font-bold leading-[1.2] text-gray-900">Know before you go</h2>
           <p className="text-gray-600 text-[16px]">The practical stuff, sorted before you land — visas, permits, altitude, money, and getting around.</p>
         </div>
-        <div className="grid grid-cols-5 gap-6 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-stretch">
           {cards.map((card) => {
             const Icon = card.icon
             return (

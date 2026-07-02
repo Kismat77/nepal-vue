@@ -114,12 +114,12 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="bg-white py-20 px-20 flex flex-col items-center">
-      <div className="max-w-[1280px] mx-auto w-full flex flex-col items-center gap-8">
-        <h1 className="w-[644px] text-[49px] font-bold leading-[1.2] text-gray-900 text-center">
+    <section className="bg-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-20 flex flex-col items-center">
+      <div className="max-w-[1280px] mx-auto w-full flex flex-col items-center gap-6 lg:gap-8">
+        <h1 className="w-full max-w-[644px] text-[28px] sm:text-[36px] lg:text-[49px] font-bold leading-[1.2] text-gray-900 text-center">
           Explore Nepal - where to go, and what to do
         </h1>
-        <div className="border border-gray-200 rounded-full flex items-center w-[434px] pl-5 pr-1.5 py-1.5">
+        <div className="border border-gray-200 rounded-full flex items-center w-full max-w-[434px] pl-5 pr-1.5 py-1.5">
           <input
             type="text"
             className="flex-1 text-[14px] text-gray-500 bg-transparent outline-none placeholder:text-gray-500"
@@ -134,7 +134,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="max-w-[1280px] mx-auto w-full mt-12 flex flex-col gap-4">
+      <div className="max-w-[1280px] mx-auto w-full mt-8 lg:mt-12 flex flex-col gap-4">
         <div className="relative flex items-center gap-6">
           {(['Destinations', 'Activities'] as const).map((tab) => (
             <button
@@ -167,7 +167,7 @@ export default function HeroSection() {
             <button
               onClick={scrollPrev}
               aria-label="Previous slides"
-              className="absolute -left-6 top-10 bg-white rounded-full p-3.5 shadow-[0_0_6px_rgba(0,0,0,0.16)] text-gray-900"
+              className="absolute left-1 lg:-left-6 top-10 bg-white rounded-full p-2.5 lg:p-3.5 shadow-[0_0_6px_rgba(0,0,0,0.16)] text-gray-900"
             >
               <CaretLeftIcon />
             </button>
@@ -175,7 +175,7 @@ export default function HeroSection() {
           <button
             onClick={scrollNext}
             aria-label="Next slides"
-            className="absolute -right-6 top-10 bg-white rounded-full p-3.5 shadow-[0_0_6px_rgba(0,0,0,0.16)] text-gray-900"
+            className="absolute right-1 lg:-right-6 top-10 bg-white rounded-full p-2.5 lg:p-3.5 shadow-[0_0_6px_rgba(0,0,0,0.16)] text-gray-900"
           >
             <CaretRightIcon />
           </button>
