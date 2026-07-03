@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import logoSrc from '../assets/logo-dark.svg'
 
 const navLinks = [
@@ -51,7 +52,9 @@ export default function Nav() {
   return (
     <nav className="bg-white border-b border-black/8 px-4 sm:px-6 lg:px-20">
       <div className="h-[65px] flex items-center justify-between">
-        <img src={logoSrc} alt="NepalVue" className="h-7 lg:h-8 w-auto" />
+        <Link to="/" onClick={() => setOpen(false)}>
+          <img src={logoSrc} alt="NepalVue" className="h-7 lg:h-8 w-auto" />
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden lg:flex items-center gap-1">

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import imgChitwan from '../assets/images/month-chitwan.webp'
 import imgPokhara from '../assets/images/month-pokhara.webp'
 import imgKathmandu from '../assets/images/month-kathmandu.webp'
@@ -8,7 +9,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const destinations = [
   { region: 'Bagmati',  name: 'Chitwan',          desc: 'Dry season — best wildlife visibility',      image: imgChitwan },
-  { region: 'Gandaki',  name: 'Pokhara',           desc: 'Crystal clear Annapurna views, quiet trails', image: imgPokhara },
+  { region: 'Gandaki',  name: 'Pokhara',           desc: 'Crystal clear Annapurna views, quiet trails', image: imgPokhara, href: '/destinations/pokhara' },
   { region: 'Bagmati',  name: 'Kathmandu Valley',  desc: 'Low crowds, crisp air, cultural festivals',  image: imgKathmandu },
   { region: 'Lumbini',  name: 'Lumbini',           desc: 'Low crowds, crisp air, cultural festivals',  image: imgLumbini },
 ]
@@ -56,21 +57,30 @@ export default function WhereByMonthSection() {
 
         {/* Destination cards */}
         <div className="flex gap-4 lg:gap-[22px] overflow-x-auto lg:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {destinations.map((d) => (
-            <div key={d.name} className="group w-[75%] sm:w-[300px] lg:w-auto lg:flex-1 shrink-0 snap-start relative rounded-lg overflow-hidden flex flex-col justify-between p-4 min-h-[237px]">
-              <img src={d.image} alt={d.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
-              <div className="absolute inset-0" style={{ backgroundImage: gradient }} />
-              {/* Region tag - top */}
-              <span className="relative self-start bg-teal text-white text-[12px] font-bold px-2.5 py-1 rounded">
-                {d.region}
-              </span>
-              {/* Name + desc - bottom */}
-              <div className="relative flex flex-col gap-1">
-                <p className="text-white text-[25px] font-bold leading-[1.2]">{d.name}</p>
-                <p className="text-gray-100 text-[14px]">{d.desc}</p>
-              </div>
-            </div>
-          ))}
+          {destinations.map((d) => {
+            const href = 'href' in d ? d.href : undefined
+            const className = "group w-[75%] sm:w-[300px] lg:w-auto lg:flex-1 shrink-0 snap-start relative rounded-lg overflow-hidden flex flex-col justify-between p-4 min-h-[237px] block"
+            const content = (
+              <>
+                <img src={d.image} alt={d.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <div className="absolute inset-0" style={{ backgroundImage: gradient }} />
+                {/* Region tag - top */}
+                <span className="relative self-start bg-teal text-white text-[12px] font-bold px-2.5 py-1 rounded">
+                  {d.region}
+                </span>
+                {/* Name + desc - bottom */}
+                <div className="relative flex flex-col gap-1">
+                  <p className="text-white text-[25px] font-bold leading-[1.2]">{d.name}</p>
+                  <p className="text-gray-100 text-[14px]">{d.desc}</p>
+                </div>
+              </>
+            )
+            return href ? (
+              <Link key={d.name} to={href} className={className}>{content}</Link>
+            ) : (
+              <div key={d.name} className={className}>{content}</div>
+            )
+          })}
         </div>
 
       </div>

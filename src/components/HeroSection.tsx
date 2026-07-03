@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import imgMustang from '../assets/images/hero-mustang.webp'
 import imgMuktinath from '../assets/images/hero-muktinath.webp'
 import imgAnnapurna from '../assets/images/hero-annapurna.webp'
@@ -25,7 +26,7 @@ const destinations = [
   { name: 'Muktinath',        src: imgMuktinath },
   { name: 'Annapurna',        src: imgAnnapurna },
   { name: 'Rara',             src: imgRara },
-  { name: 'Pokhara',          src: imgPokhara },
+  { name: 'Pokhara',          src: imgPokhara, href: '/destinations/pokhara' },
   { name: 'Kathmandu Valley', src: imgKathmandu },
   { name: 'Lumbini',          src: imgLumbini },
   { name: 'Chitwan',          src: imgChitwan },
@@ -155,13 +156,22 @@ export default function HeroSection() {
         </div>
         <div className="relative">
           <div ref={scrollRef} className="flex gap-4 w-full overflow-x-hidden scroll-smooth">
-            {slides.map((slide) => (
-              <div key={slide.name} className="group w-[169px] h-[120px] shrink-0 rounded-lg relative overflow-hidden bg-gray-200">
-                <img src={slide.src} alt={slide.name} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                <span className="absolute bottom-3 left-3 text-white text-[14px]">{slide.name}</span>
-              </div>
-            ))}
+            {slides.map((slide) => {
+              const href = 'href' in slide ? slide.href : undefined
+              const content = (
+                <>
+                  <img src={slide.src} alt={slide.name} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-white text-[14px]">{slide.name}</span>
+                </>
+              )
+              const className = "group w-[169px] h-[120px] shrink-0 rounded-lg relative overflow-hidden bg-gray-200 block"
+              return href ? (
+                <Link key={slide.name} to={href} className={className}>{content}</Link>
+              ) : (
+                <div key={slide.name} className={className}>{content}</div>
+              )
+            })}
           </div>
           {canScrollPrev && (
             <button

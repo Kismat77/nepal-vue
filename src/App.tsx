@@ -1,39 +1,19 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
-import TopBar from './components/TopBar'
-import Nav from './components/Nav'
-import HeroSection from './components/HeroSection'
-import JourneysSection from './components/JourneysSection'
-import SeasonalSection from './components/SeasonalSection'
-import BlogSection from './components/BlogSection'
-import WhereByMonthSection from './components/WhereByMonthSection'
-import SeasonComparisonSection from './components/SeasonComparisonSection'
-import TripsSection from './components/TripsSection'
-import InstagramSection from './components/InstagramSection'
-import EssentialsSection from './components/EssentialsSection'
-import NewsletterSection from './components/NewsletterSection'
-import SiteFooter from './components/SiteFooter'
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage'
+import PokharaPage from './pages/PokharaPage'
 
 function App() {
   return (
-    <>
-      <header className="sticky top-0 z-50">
-        <TopBar />
-        <Nav />
-      </header>
-      <main>
-        <HeroSection />
-        <JourneysSection />
-        <SeasonalSection />
-        <BlogSection />
-        <WhereByMonthSection />
-        <SeasonComparisonSection />
-        <TripsSection />
-        <InstagramSection />
-        <EssentialsSection />
-        <NewsletterSection />
-      </main>
-      <SiteFooter />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="destinations/pokhara" element={<PokharaPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
